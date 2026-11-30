@@ -1,0 +1,23 @@
+## Interface: 16001
+## Title: Songweaver
+## Notes: Music player for WoW Forever: playlists made from the game's own music, chosen for each kind of place.
+## Notes-frFR: Lecteur de musique pour WoW Forever : des playlists faites des musiques du jeu, choisies pour chaque type d'endroit.
+## Notes-deDE: Musikspieler für WoW Forever: Wiedergabelisten aus der Musik des Spiels, für jede Art von Ort gewählt.
+## Notes-esES: Reproductor de música para WoW Forever: listas hechas con la música del juego, elegidas para cada tipo de lugar.
+## Notes-esMX: Reproductor de música para WoW Forever: listas hechas con la música del juego, elegidas para cada tipo de lugar.
+## Notes-ptBR: Reprodutor de música para WoW Forever: playlists feitas com as músicas do jogo, escolhidas para cada tipo de lugar.
+## Notes-itIT: Lettore musicale per WoW Forever: playlist create con la musica del gioco, scelte per ogni tipo di luogo.
+## Notes-ruRU: Музыкальный проигрыватель для WoW Forever: плейлисты из музыки самой игры, выбранные для каждого типа мест.
+## Notes-koKR: WoW Forever용 음악 플레이어: 게임 자체 음악으로 재생 목록을 만들고 장소 유형마다 고를 수 있습니다.
+## Notes-zhCN: WoW Forever 音乐播放器：用游戏自带的音乐制作播放列表，并为每种地点选择播放内容。
+## Notes-zhTW: WoW Forever 音樂播放器：用遊戲自帶的音樂製作播放列表，並為每種地點選擇播放內容。
+## Author: Poulpix
+## Version: 1.0.0
+## IconTexture: Interface\AddOns\Songweaver\Media\logo
+## AddonCompartmentFunc: Songweaver_OnAddonCompartmentClick
+## SavedVariables: SongweaverDB
+## X-License: All rights reserved
+
+Locales.lua
+MusicData.lua
+Songweaver.lua
