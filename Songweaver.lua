@@ -82,6 +82,12 @@ end
 local function StopTrack(fade)
     if E.handle then pcall(StopSound, E.handle, fade or 1200) end
     E.handle = nil
+    DB().handle = nil
+end
+local function StopLeftover()
+    local d = DB()
+    if d.handle then pcall(StopSound, d.handle, 0) end
+    d.handle = nil
 end
 local function Playing(h)
     if not h then return false end
@@ -98,6 +104,7 @@ local function PlayTrack(id)
     local ok, will, h = pcall(PlaySoundFile, id, "Music")
     if ok and will and h then
         E.handle, E.track, E.since = h, id, GetTime()
+        DB().handle = h
         DB().missing[id] = nil
         return true
     end
@@ -224,7 +231,9 @@ poll:SetScript("OnUpdate", function(_, dt)
     if frame and frame:IsShown() and M.tab == 1 and RefreshPlayer then pcall(RefreshPlayer) end
     if E.paused or not E.handle then return end
     if not Playing(E.handle) then
+        pcall(StopSound, E.handle, 0)
         E.handle = nil
+        DB().handle = nil
         local el = GetTime() - E.since
         if E.track and el < 3 then
             DB().missing[E.track] = true
@@ -1099,10 +1108,17 @@ SlashCmdList.SONGWEAVER = function(msg)
     end
 end
 local ev = CreateFrame("Frame")
-for _, e in ipairs({ "PLAYER_LOGIN", "PLAYER_ENTERING_WORLD", "ZONE_CHANGED_NEW_AREA", "ZONE_CHANGED", "PLAYER_UPDATE_RESTING", "CVAR_UPDATE" }) do
+for _, e in ipairs({ "PLAYER_ALIVE", "PLAYER_UNGHOST", "PLAYER_ENTERING_WORLD", "ZONE_CHANGED_NEW_AREA", "PLAYER_LOGIN", "ZONE_CHANGED", "PLAYER_UPDATE_RESTING", "CVAR_UPDATE" }) do
     pcall(ev.RegisterEvent, ev, e)
 end
 ev:SetScript("OnEvent", function(_, event, name)
+    if event == "PLAYER_ALIVE" or event == "PLAYER_UNGHOST" or event == "ZONE_CHANGED_NEW_AREA" or event == "PLAYER_UPDATE_RESTING" then
+        if E.list or E.preview or E.paused then
+            E.blocking = false
+            Block(true)
+        end
+        if event == "PLAYER_ALIVE" or event == "PLAYER_UNGHOST" then return end
+    end
     if event == "CVAR_UPDATE" then
         if type(name) == "string" then
             local n = name:lower()
@@ -1118,6 +1134,7 @@ ev:SetScript("OnEvent", function(_, event, name)
         return
     end
     if event == "PLAYER_ENTERING_WORLD" then
+        if not E.handle then pcall(StopLeftover) end
         E.blocking = false
         if E.list or E.preview or E.paused then Block(true) end
         if C_Timer and C_Timer.After then C_Timer.After(1.5, function() pcall(Apply) end) else pcall(Apply) end

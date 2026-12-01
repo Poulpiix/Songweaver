@@ -12,7 +12,7 @@
 ## Notes-zhCN: WoW Forever 音乐播放器：用游戏自带的音乐制作播放列表，并为每种地点选择播放内容。
 ## Notes-zhTW: WoW Forever 音樂播放器：用遊戲自帶的音樂製作播放列表，並為每種地點選擇播放內容。
 ## Author: Poulpix
-## Version: 1.0.0
+## Version: 1.0.1
 ## IconTexture: Interface\AddOns\Songweaver\Media\logo
 ## AddonCompartmentFunc: Songweaver_OnAddonCompartmentClick
 ## SavedVariables: SongweaverDB
